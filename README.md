@@ -299,10 +299,17 @@ always allocated (`min_instance_count = 1`), so it costs money while it exists.
 | The revision fails to become ready | Check the `mysql` container first: `gcloud run services logs read watchlist --region us-central1 --limit 100`. |
 | Billing or API-not-enabled errors on the first apply | Enable billing on the project, wait a minute for the APIs to activate, and run `terraform apply` again. |
 
-### Static hosting
+### Static hosting (GitHub Pages)
 
-Any static host still works. For **GitHub Pages**: serve the repo root and visit
-`/web/`; the app reads the committed `data/catalog.json`.
+The same web app also runs with no backend. `.github/workflows/static.yml`
+builds `frontend/` in CI and publishes it to GitHub Pages on every push to
+`main` (or by hand via **Actions → Run workflow**). With no `/api`, the app
+reads `data/catalog.json`; watch history stays in your browser.
+
+One-time setup: **Settings → Pages → Source: GitHub Actions**. The site is then
+at `https://<user>.github.io/<repo>/web/`. Cloud Run and Pages are independent,
+so you can run both. Any other static host works too: serve the repo root and
+open `/web/`.
 
 ## Project layout
 
